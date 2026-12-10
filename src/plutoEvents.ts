@@ -9,6 +9,13 @@ export const plutoEvents: TimelineEvent[] = [
     source: { title: 'Wikipedia: Pluto', url: 'https://en.wikipedia.org/wiki/Pluto' },
   },
   {
+    id: 'charon',
+    date: '1978-06-22',
+    title: 'Charon is discovered',
+    description: 'Charon was discovered by United States Naval Observatory astronomer James Christy.',
+    source: { title: 'Wikipedia: Charon (moon)', url: 'https://en.wikipedia.org/wiki/Charon_(moon)' },
+  },
+  {
     id: 'reclassification',
     date: '2006-08-24',
     title: 'Pluto becomes a dwarf planet',
