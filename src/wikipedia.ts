@@ -3,9 +3,11 @@ export type WikiSummary = {
   description?: string
   extract: string
   pageUrl: string
+  isAmbiguous: boolean
 }
 
 type WikiSummaryResponse = {
+  type: string
   title: string
   description?: string
   extract: string
@@ -25,5 +27,6 @@ export async function fetchSummary(topic: string): Promise<WikiSummary | null> {
     description: data.description,
     extract: data.extract,
     pageUrl: data.content_urls.desktop.page,
+    isAmbiguous: data.type === 'disambiguation', 
   }
 }

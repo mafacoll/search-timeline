@@ -3,7 +3,7 @@ import SearchForm from './SearchForm'
 import { fetchSummary } from './wikipedia'
 import type { WikiSummary } from './wikipedia'
 
-type Status = 'idle' | 'loading' | 'success' | 'not-found' | 'error'
+type Status = 'idle' | 'loading' | 'success' | 'ambiguous' | 'not-found' | 'error'
 
 function App() {
   const [status, setStatus] = useState<Status>('idle')
@@ -14,7 +14,9 @@ function App() {
     try {
       const result = await fetchSummary(query)
       setSummary(result)
-      setStatus(result ? 'success' : 'not-found')
+      if (!result) setStatus('not-found')
+      else if (result.isAmbiguous) setStatus('ambiguous')
+      else setStatus('success')
     } catch {
       setStatus('error')
     }
@@ -31,6 +33,7 @@ function App() {
       {status === 'loading' && <p>Loading…</p>}
       {status === 'not-found' && <p>No article found for that topic.</p>}
       {status === 'error' && <p>Something went wrong. Please try again.</p>}
+      {status === 'ambiguous' && <p>"{summary?.title}" can mean several things. Try a more specific search, like "Mercury (planet)" or "Mercury (element)".</p>}
 
       {status === 'success' && summary && (
         <article>
